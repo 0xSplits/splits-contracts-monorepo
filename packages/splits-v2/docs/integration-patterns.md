@@ -153,7 +153,8 @@ Fee-on-transfer, rebasing, and non-transferable tokens are **not supported**:
   via `execCalls()`.
 - **Mainnet USDT** is not a standard ERC20 and is not compatible with Splits V2.0 or V2.1 (fixed in V2.2).
 
-See also the [public protocol docs](https://splits.org/protocol/docs/core/split-v2) for more information.
+See also the [public protocol docs](https://github.com/0xSplits/protocol/blob/main/docs/split-v2.md) for more
+information.
 
 **Integration checklist:**
 
