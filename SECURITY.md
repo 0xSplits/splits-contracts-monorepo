@@ -12,6 +12,10 @@ following guidelines and report it to us.
 Starting on September 1, 2025, the [Splits contracts monorepo](https://github.com/0xSplits/splits-contracts-monorepo) is
 subject to the Splits Contracts Monorepo Bug Bounty (the "Program") to incentivize responsible bug disclosure.
 
+The Program covers Splits' treasury contracts in this repo: [packages/smart-vaults](./packages/smart-vaults) and
+[packages/smart-vault-modules](./packages/smart-vault-modules). As of December 2026, it does not cover the Splits
+protocol contracts, including Splits v2 in [packages/splits-v2](./packages/splits-v2) (see [Scope](#scope)).
+
 We are limiting the scope of the Program to
 [critical and high severity bugs](https://immunefi.com/immunefi-vulnerability-severity-classification-system-v2-3/), and
 are offering a reward of up to $50,000. Happy hunting!
@@ -22,9 +26,14 @@ The scope of the Program is limited to bugs that result in the draining of user 
 
 The Program does NOT cover the following:
 
-- Code located in [test](./test) or [script](./script) directories.
-- External code in `node_modules`, except for code that is explicitly used by a deployed contract located in the
-  [src](./src) directory.
+- As of December 2026, the Splits protocol contracts, including Splits v2 in [packages/splits-v2](./packages/splits-v2).
+  They are no longer covered by a bug bounty, and Splits does not pay rewards for reports about them. If you find a way
+  that funds held by a protocol contract can be stolen or frozen, please still report it privately to
+  [security@splits.org](mailto:security@splits.org) rather than disclosing it publicly. See the
+  [protocol repo's security statement](https://github.com/0xSplits/protocol#security).
+- Code located in the `test` or `script` directory of any package.
+- External code in `node_modules`, except for code that is explicitly used by a deployed contract located in a
+  `packages/*/src` directory.
 - Contract deployments on test networks, such as Sepolia.
 - Bugs in third-party contracts or platforms interacting with our contracts.
 - Previously reported or discovered vulnerabilities in contracts built by third parties on our contracts.
