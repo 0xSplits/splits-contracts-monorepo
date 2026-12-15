@@ -2,6 +2,7 @@
 pragma solidity ^0.8.23;
 
 import { Test } from "forge-std/Test.sol";
+import { IERC4626 } from "forge-std/interfaces/IERC4626.sol";
 
 import { IERC20 } from "src/interfaces/IERC20.sol";
 import { Call, ISmartVault } from "src/interfaces/ISmartVault.sol";
@@ -53,6 +54,7 @@ contract AutoEarnModuleTest is Test {
 
     function setUp() public {
         vm.createSelectFork("base");
+        vm.setEvmVersion("cancun");
 
         (owner, ownerKey) = makeAddrAndKey("OWNER");
 
@@ -132,9 +134,10 @@ contract AutoEarnModuleTest is Test {
     }
 
     function testFuzz_deposit(uint256 amount_) public {
-        // Bound to reasonable USDC amounts (1 USDC to 100M USDC).
         // Aave's pool reverts with INVALID_AMOUNT for sub-unit deposits.
-        amount_ = bound(amount_, 1e6, 100_000_000e6);
+        uint256 depositLimitWithHeadroom = IERC4626(AAVE_VAULT).maxDeposit(address(vault)) / 2;
+        amount_ =
+            bound(amount_, 1e6, depositLimitWithHeadroom < 100_000_000e6 ? depositLimitWithHeadroom : 100_000_000e6);
 
         deal(USDC, address(vault), amount_);
 
