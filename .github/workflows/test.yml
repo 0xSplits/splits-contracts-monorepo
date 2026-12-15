@@ -29,7 +29,7 @@ jobs:
       - name: Install Foundry
         uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1
         with:
-          version: nightly
+          version: v1.7.0
 
       - name: Setup Node.js environment
         uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610 # v3
