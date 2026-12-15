@@ -2,8 +2,11 @@
 
 Ensuring the security of the Splits Ecosystem is our utmost priority. We have invested a significant amount of time and
 money into designing, testing, and auditing our contracts to maximize their safety and reliability. However, we
-recognize security is an ongoing process. If you believe you have found a security vulnerability, please read the
-following guidelines and report it to us.
+recognize security is an ongoing process. Where to report a vulnerability depends on the contract:
+
+- **Protocol contracts (including Splits v2):** If funds could be stolen or frozen, report the issue privately to
+  [SEAL 911 on Telegram](https://t.me/seal_911_bot). Do not disclose it publicly. Splits offers no protocol bounty.
+- **Treasury contracts:** Follow the [disclosure instructions](#disclosure) below.
 
 ## Bug Bounty
 
@@ -27,10 +30,7 @@ The scope of the Program is limited to bugs that result in the draining of user 
 The Program does NOT cover the following:
 
 - As of December 2026, the Splits protocol contracts, including Splits v2 in [packages/splits-v2](./packages/splits-v2).
-  They are no longer covered by a bug bounty, and Splits does not pay rewards for reports about them. If you find a way
-  that funds held by a protocol contract can be stolen or frozen, please still report it privately to
-  [security@splits.org](mailto:security@splits.org) rather than disclosing it publicly. See the
-  [protocol repo's security statement](https://github.com/0xSplits/protocol#security).
+  See the [protocol reporting instructions](https://github.com/0xSplits/protocol#security).
 - Code located in the `test` or `script` directory of any package.
 - External code in `node_modules`, except for code that is explicitly used by a deployed contract located in a
   `packages/*/src` directory.
@@ -60,8 +60,7 @@ granted. Lower severity bugs will be rewarded at the discretion of the team.
 
 ### Disclosure
 
-Any vulnerability or bug discovered must be reported only to the following email:
-[security@splits.org](mailto:security@splits.org).
+Report vulnerabilities in the treasury contracts only to [security@splits.org](mailto:security@splits.org).
 
 The vulnerability must not be disclosed publicly or to any other person, entity or email address before Splits has been
 notified, has fixed the issue, and has granted permission for public disclosure. In addition, disclosure must be made
