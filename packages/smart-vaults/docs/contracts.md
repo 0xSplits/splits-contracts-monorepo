@@ -120,8 +120,9 @@ verifies the paymaster address matches and gas limits don't exceed approved valu
 ## UUPS Upgradeability
 
 Uses Solady's `UUPSUpgradeable`. The `_authorizeUpgrade` function is restricted to the vault owner. A vault whose owner
-is `address(0)` is its own owner, so it upgrades itself through a call approved by its signers. Each vault is an
-ERC-1967 proxy pointing to the shared implementation. Read via `getImplementation()`.
+is `address(0)` is its own owner, so it upgrades itself through a call it makes to itself: one approved by its signers,
+or one made by an enabled module. Each vault is an ERC-1967 proxy pointing to the shared implementation. Read via
+`getImplementation()`.
 
 `initialize` checks only that the caller is `FACTORY`, the address that deployed the implementation. After an upgrade,
 the `FACTORY` of the new implementation can call `initialize` on the vault and overwrite its owner, threshold and
