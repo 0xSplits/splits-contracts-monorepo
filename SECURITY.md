@@ -1,5 +1,9 @@
 # Security
 
+Ensuring the security of the Splits Ecosystem is our utmost priority. We have invested a significant amount of time and
+money into designing, testing, and auditing our contracts to maximize their safety and reliability. However, we
+recognize security is an ongoing process. The [audit reports](./audits) are in this repo.
+
 Splits pays rewards only for critical and high severity bugs in its treasury contracts and in the Splits app, and only
 when the report includes a proof of concept that runs. The treasury contracts are Splits' smart vaults (a vault is an
 onchain account) and their modules. Where to report a vulnerability depends on what it affects:
@@ -8,8 +12,6 @@ onchain account) and their modules. Where to report a vulnerability depends on w
   follow [How to report](#how-to-report).
 - **Protocol contracts (including Splits v2):** If funds could be stolen or frozen, report the issue privately to
   [SEAL 911 on Telegram](https://t.me/seal_911_bot). Do not disclose it publicly. Splits offers no protocol bounty.
-
-The [audit reports](./audits) for the contracts in this repo are in the `audits` folder.
 
 ## Bug Bounty
 
