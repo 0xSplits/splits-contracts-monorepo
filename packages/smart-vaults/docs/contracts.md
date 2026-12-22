@@ -119,8 +119,16 @@ verifies the paymaster address matches and gas limits don't exceed approved valu
 
 ## UUPS Upgradeability
 
-Uses Solady's `UUPSUpgradeable`. The `_authorizeUpgrade` function is restricted to the vault owner. Each vault is an
-ERC-1967 proxy pointing to the shared implementation. Read via `getImplementation()`.
+Uses Solady's `UUPSUpgradeable`. The `_authorizeUpgrade` function is restricted to the vault owner. A vault whose owner
+is `address(0)` is its own owner, so it upgrades itself through a call it makes to itself: one approved by its signers,
+or one made by an enabled module. Each vault is an ERC-1967 proxy pointing to the shared implementation. Read via
+`getImplementation()`.
+
+`initialize` checks only that the caller is `FACTORY`, the address that deployed the implementation. After an upgrade,
+the `FACTORY` of the new implementation can call `initialize` on the vault and overwrite its owner, threshold and
+signers. Only upgrade a vault to an implementation whose `FACTORY` is a contract that, like `SmartVaultFactory`,
+initializes only the vaults it creates. A `FACTORY` that is an EOA, an upgradeable contract, or a contract that can make
+arbitrary calls is not safe.
 
 ## Modules and Fallback Handlers
 
@@ -147,7 +155,7 @@ Core ERC-4337 smart account. Inherits from `IAccount`, `Ownable`, `UUPSUpgradeab
 
 | Function                                                           | Description                                                                    |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `initialize(address owner_, Signer[] signers_, uint8 threshold_)`  | Called once by factory. Sets owner and signer config.                          |
+| `initialize(address owner_, Signer[] signers_, uint8 threshold_)`  | Sets owner and signers. Only `FACTORY` can call it. It has no once-only guard. |
 | `validateUserOp(PackedUserOperation, bytes32, uint256) -> uint256` | ERC-4337 signature validation. Dispatches to SingleUserOp or MerkelizedUserOp. |
 | `execute(Call)`                                                    | Execute a single call. Restricted to EntryPoint or owner.                      |
 | `executeBatch(Call[])`                                             | Execute multiple calls. Restricted to EntryPoint or owner.                     |

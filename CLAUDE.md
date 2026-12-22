@@ -103,3 +103,5 @@ source .env && FOUNDRY_PROFILE=optimized forge script script/SplitsWarehouse.s.s
 - Architecture diagrams: `packages/*/docs/*.png`
 - Deployment config: `packages/*/config/`
 - Security audits: `audits/`
+- Security policy and bug bounty: `SECURITY.md`
+- Known issues and design decisions, to read before reporting a vulnerability: `KNOWN_ISSUES.md`
