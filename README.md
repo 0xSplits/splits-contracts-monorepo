@@ -5,6 +5,11 @@ This is a mono-repository for the Splits contracts. Current packages in this rep
 - [Splits - v2](./packages/splits-v2/README.md)
 - [Splits Smart Vaults](./packages/smart-vaults/README.md)
 
+## Security
+
+To report a vulnerability, read the [security policy](./SECURITY.md) and the list of
+[known issues and design decisions](./KNOWN_ISSUES.md) first.
+
 ## AI Agent Support
 
 This repo includes documentation for AI coding agents. See [`CLAUDE.md`](./CLAUDE.md) or [`AGENTS.md`](./AGENTS.md) for

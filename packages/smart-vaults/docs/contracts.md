@@ -122,6 +122,11 @@ verifies the paymaster address matches and gas limits don't exceed approved valu
 Uses Solady's `UUPSUpgradeable`. The `_authorizeUpgrade` function is restricted to the vault owner. Each vault is an
 ERC-1967 proxy pointing to the shared implementation. Read via `getImplementation()`.
 
+`initialize` checks only that the caller is `FACTORY`, the address that deployed the implementation. After an upgrade,
+the `FACTORY` of the new implementation can call `initialize` on the vault and replace its owner and signers. Only
+upgrade a vault to an implementation whose `FACTORY` is a contract that, like `SmartVaultFactory`, initializes only the
+vaults it creates. See [KNOWN_ISSUES.md](../../../KNOWN_ISSUES.md).
+
 ## Modules and Fallback Handlers
 
 ### [ModuleManager](../src/utils/ModuleManager.sol)
@@ -147,7 +152,7 @@ Core ERC-4337 smart account. Inherits from `IAccount`, `Ownable`, `UUPSUpgradeab
 
 | Function                                                           | Description                                                                    |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `initialize(address owner_, Signer[] signers_, uint8 threshold_)`  | Called once by factory. Sets owner and signer config.                          |
+| `initialize(address owner_, Signer[] signers_, uint8 threshold_)`  | Sets owner and signers. Only `FACTORY` can call it. It has no once-only guard. |
 | `validateUserOp(PackedUserOperation, bytes32, uint256) -> uint256` | ERC-4337 signature validation. Dispatches to SingleUserOp or MerkelizedUserOp. |
 | `execute(Call)`                                                    | Execute a single call. Restricted to EntryPoint or owner.                      |
 | `executeBatch(Call[])`                                             | Execute multiple calls. Restricted to EntryPoint or owner.                     |
